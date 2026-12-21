@@ -2,6 +2,11 @@
 
 First release.
 
+- **Instrument keys:** `PhysicalPianoKeys` and `PhysicalPianoKey` provide
+  flex-sized hinged keys on a shared ledge. `PhysicalPressable.surfaceBuilder`
+  shares press state with custom mechanical compositions. Reduced-motion
+  presses move immediately, and disabling a held pressable resets it.
+
 - **Light:** `WorldLight` follows the tilt of the device, `PointerLight`
   follows the pointer on desktop and web, and `PhysicalLight.fixed` places
   a light by hand. `SkyLight` gives the sun's and moon's lean and colour.

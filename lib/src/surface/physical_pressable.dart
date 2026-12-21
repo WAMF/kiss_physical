@@ -64,6 +64,7 @@ class PhysicalPressable extends StatefulWidget {
     this.repeatsWhileHeld = false,
     this.focusNode,
     this.autofocus = false,
+    this.surfaceBuilder,
     super.key,
   }) : assert(
           onHold == null || !repeatsWhileHeld,
@@ -107,6 +108,12 @@ class PhysicalPressable extends StatefulWidget {
   /// Whether the surface takes keyboard focus when it first appears.
   final bool autofocus;
 
+  /// Composes a moving body around the normal lit surface. The animation is
+  /// shared with the surface shadow, input, keyboard and material spring.
+  /// Use for mechanics such as a hinged key; leave null for a plain press.
+  final Widget Function(BuildContext, Animation<double>, Widget)?
+      surfaceBuilder;
+
   @override
   State<PhysicalPressable> createState() => _PhysicalPressableState();
 }
@@ -129,15 +136,41 @@ class _PhysicalPressableState extends State<PhysicalPressable>
     super.dispose();
   }
 
+  bool _reducedMotion = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reducedMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  }
+
+  @override
+  void didUpdateWidget(PhysicalPressable oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.onTap == null && oldWidget.onTap != null) {
+      _repeater.stop();
+      _press.value = 0;
+    }
+  }
+
   void _touch() {
-    _press.press(_feel);
+    if (_reducedMotion) {
+      _press.value = 1;
+    } else {
+      _press.press(_feel);
+    }
     PhysicalHaptics.play(context, _feel.haptic);
     if (widget.repeatsWhileHeld) _repeater.start();
   }
 
   void _letGo() {
+    if (!mounted) return;
     _repeater.stop();
-    _press.letGo(_feel);
+    if (_reducedMotion) {
+      _press.value = 0;
+    } else {
+      _press.letGo(_feel);
+    }
   }
 
   void _tap() {
@@ -159,6 +192,7 @@ class _PhysicalPressableState extends State<PhysicalPressable>
 
   Future<void> _pressFromKeyboard() async {
     widget.onTap?.call();
+    if (_reducedMotion || !mounted || widget.onTap == null) return;
     await _press.springTo(_Travel.down, spring: _feel.press);
     if (mounted) _press.letGo(_feel);
   }
@@ -167,6 +201,13 @@ class _PhysicalPressableState extends State<PhysicalPressable>
   Widget build(BuildContext context) {
     final enabled = widget.onTap != null;
     final holds = enabled && widget.onHold != null;
+    final surface = PhysicalSurface(
+      color: widget.color,
+      material: widget.material,
+      borderRadius: widget.borderRadius,
+      press: _press,
+      child: widget.child,
+    );
     return FocusableActionDetector(
       enabled: enabled,
       focusNode: widget.focusNode,
@@ -194,13 +235,8 @@ class _PhysicalPressableState extends State<PhysicalPressable>
           child: PhysicalFocusRing(
             isShown: _showsFocus,
             borderRadius: widget.borderRadius,
-            child: PhysicalSurface(
-              color: widget.color,
-              material: widget.material,
-              borderRadius: widget.borderRadius,
-              press: _press,
-              child: widget.child,
-            ),
+            child: widget.surfaceBuilder?.call(context, _press, surface) ??
+                surface,
           ),
         ),
       ),
