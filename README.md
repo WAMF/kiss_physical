@@ -263,6 +263,7 @@ two shift in opposite directions.
 | `PhysicalPillButton` | A Material button drawn as a glossy pill |
 | `physicalButtonStyle` | The same look for any `FilledButton`, `TextButton` or `ElevatedButton`, as a `ButtonStyle` or theme |
 | `PhysicalIconButton` | A round bead carrying an icon, with a tooltip and a label for screen readers |
+| `PhysicalPianoKeys` | Adjoining hinged keys, each with its own flex and material |
 | `PhysicalSlider` | A progress bar with a bead to drag along it |
 | `PhysicalProgressBar` | A glossy bar filling a recessed track |
 | `PhysicalCard`, `PhysicalCard.pill`, `PhysicalCard.disc` | A body that clips its content: slab, pill or disc |
@@ -386,3 +387,30 @@ platform that checks them.
   screen; plain ones rest until the light moves.
 - A body only makes what it shows: a plain card carries no rain or
   flame machinery, and no baked layers.
+
+
+### Hinged instrument keys
+
+```dart
+PhysicalPianoKeys(
+  color: const Color(0xFFDEDEDA),
+  keys: [
+    PhysicalPianoKey(flex: 44, color: Colors.orange, onTap: record,
+      child: const Center(child: Text('REC / PLAY'))),
+    PhysicalPianoKey(flex: 34, color: Colors.white, onTap: stop,
+      child: const Center(child: Text('STOP'))),
+    PhysicalPianoKey(flex: 22, color: Colors.white, onTap: clear,
+      child: const Center(child: Text('CLEAR'))),
+  ],
+)
+```
+
+Each key pivots at its rear edge and sinks into its sidewall. Its surface,
+label and light-reactive shadow share the material's press spring. The bank
+accepts any positive flex per key, plus configurable height, depth, gap, ledge,
+materials and padding. It owns no app state. Keyboard and accessibility
+activation use the shared pressable; Reduce Motion skips spring animation.
+
+Shared geometry and defaults are documented in [DESIGN.md](DESIGN.md). Add and
+preview reusable components in the showcase before copying behaviour into a
+product app.

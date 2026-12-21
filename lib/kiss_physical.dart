@@ -10,6 +10,7 @@ export 'src/components/physical_card.dart';
 export 'src/components/physical_icon_button.dart';
 export 'src/components/physical_pager.dart';
 export 'src/components/physical_panel.dart';
+export 'src/components/physical_piano_keys.dart';
 export 'src/components/physical_pill_button.dart';
 export 'src/components/physical_progress_bar.dart';
 export 'src/components/physical_segmented_control.dart';

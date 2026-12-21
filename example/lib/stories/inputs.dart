@@ -153,3 +153,63 @@ Widget buildSpinner(BuildContext context) {
     ),
   );
 }
+
+@widgetbook.UseCase(
+  name: 'Piano keys',
+  type: PhysicalPianoKeys,
+  path: 'Controls',
+)
+Widget buildPianoKeys(BuildContext context) {
+  final colors = SemanticColors.of(context).data;
+  final enabled = context.knobs.boolean(label: 'Enabled', initialValue: true);
+  final texture = SubstanceKnob.of(context);
+  final material = PhysicalPianoDefaults.face.withTexture(texture);
+  return Stage(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        PhysicalPianoKeys(
+          color: colors.secondary.background,
+          keys: [
+            PhysicalPianoKey(
+              flex: 44,
+              onTap: enabled ? () {} : null,
+              color: colors.brand.primary.background,
+              material: material,
+              semanticLabel: 'Record or play',
+              child: const Center(child: Text('REC / PLAY')),
+            ),
+            PhysicalPianoKey(
+              flex: 34,
+              onTap: enabled ? () {} : null,
+              color: colors.secondary.background,
+              material: material,
+              child: const Center(child: Text('STOP')),
+            ),
+            PhysicalPianoKey(
+              flex: 22,
+              onTap: enabled ? () {} : null,
+              color: colors.secondary.background,
+              material: material,
+              child: const Center(child: Text('CLEAR')),
+            ),
+          ],
+        ),
+        const SizedBox(height: 32),
+        PhysicalPianoKeys(
+          color: colors.secondary.background,
+          keys: [
+            for (var index = 0; index < 5; index++)
+              PhysicalPianoKey(
+                flex: index + 1,
+                onTap: enabled ? () {} : null,
+                color: colors.secondary.background,
+                material: material,
+                child: Center(child: Text('${index + 1}')),
+              ),
+          ],
+        ),
+      ],
+    ),
+  );
+}
