@@ -267,7 +267,7 @@ two shift in opposite directions.
 | `PhysicalSlider` | A progress bar with a bead to drag along it |
 | `PhysicalSwitch` | A bead that slides across a recessed track, on or off |
 | `PhysicalSegmentedControl` | A thumb that slides between choices along a track, tapped, dragged or thrown |
-| `PhysicalTextField` | A text field set into a recessed well |
+| `PhysicalTextField` | A recessed text field with controls for autocorrect, suggestions, smart punctuation, autofill and keyboard learning. See the invite code example in [the input showcase](example/lib/stories/inputs.dart). |
 | `PhysicalSpinner` | A bead running round a dish while something is happening |
 | `PhysicalProgressBar` | A glossy bar filling a recessed track |
 | `PhysicalCard`, `PhysicalCard.pill`, `PhysicalCard.disc` | A body that clips its content: slab, pill or disc |

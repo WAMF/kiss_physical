@@ -344,6 +344,37 @@ void main() {
       expect(typed, ['apple']);
     });
 
+    testWidgets(
+        'code fields disable keyboard assistance in the platform configuration',
+        (tester) async {
+      await tester.pumpWidget(
+        _app(
+          const PhysicalTextField(
+            autocorrect: false,
+            enableSuggestions: false,
+            enableIMEPersonalizedLearning: false,
+            smartDashesType: SmartDashesType.disabled,
+            smartQuotesType: SmartQuotesType.disabled,
+            autofillHints: null,
+          ),
+        ),
+      );
+      await tester.showKeyboard(find.byType(TextField));
+      final config = tester.testTextInput.setClientArgs!;
+      expect(config['autocorrect'], isFalse);
+      expect(config['enableSuggestions'], isFalse);
+      expect(config['enableIMEPersonalizedLearning'], isFalse);
+      expect(
+        config['smartDashesType'],
+        SmartDashesType.disabled.index.toString(),
+      );
+      expect(
+        config['smartQuotesType'],
+        SmartQuotesType.disabled.index.toString(),
+      );
+      expect(config['autofill'], isNull);
+    });
+
     testWidgets('a tap anywhere in the well gives it focus', (tester) async {
       final focus = FocusNode();
       addTearDown(focus.dispose);
