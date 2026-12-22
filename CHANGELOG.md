@@ -1,3 +1,7 @@
+## Unreleased
+
+- Expose keyboard correction, suggestions, smart punctuation, autofill and IME learning controls on PhysicalTextField.
+
 ## 0.1.0
 
 First release.

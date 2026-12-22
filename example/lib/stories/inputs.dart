@@ -109,6 +109,17 @@ Widget buildTextField(BuildContext context) {
     child: Column(
       spacing: layout.itemSpacing.medium,
       children: [
+        const PhysicalTextField(
+          hintText: 'Invite code · ABCD-EFGH',
+          autocorrect: false,
+          enableSuggestions: false,
+          enableIMEPersonalizedLearning: false,
+          smartDashesType: SmartDashesType.disabled,
+          smartQuotesType: SmartQuotesType.disabled,
+          autofillHints: null,
+          textCapitalization: TextCapitalization.characters,
+        ),
+        const SizedBox(height: 12),
         PhysicalTextField(
           hintText: _Sample.hint,
           enabled: enabled,

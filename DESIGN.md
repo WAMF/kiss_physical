@@ -50,3 +50,10 @@ Preview reusable changes in `example/lib/stories/inputs.dart`, including
 unequal flex values and disabled keys. Test width allocation, the fixed hinge,
 front travel, independent interaction, cancellation, keyboard and reduced motion
 before consuming the component in a product app.
+
+## Text input
+
+`PhysicalTextField` forwards keyboard correction, suggestions, smart punctuation,
+autofill and personalised learning controls. Code/token fields disable these
+features and can use caller-supplied formatters; formatting belongs to the app.
+The input showcase includes an invitation-code example.

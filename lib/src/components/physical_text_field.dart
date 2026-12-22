@@ -37,6 +37,12 @@ class PhysicalTextField extends StatefulWidget {
     this.textCapitalization = TextCapitalization.none,
     this.inputFormatters,
     this.obscureText = false,
+    this.autocorrect = true,
+    this.enableSuggestions = true,
+    this.enableIMEPersonalizedLearning = true,
+    this.smartDashesType,
+    this.smartQuotesType,
+    this.autofillHints = const <String>[],
     this.autofocus = false,
     this.enabled = true,
     this.maxLines = 1,
@@ -90,6 +96,24 @@ class PhysicalTextField extends StatefulWidget {
 
   /// Whether what is typed is hidden, as a password is.
   final bool obscureText;
+
+  /// Whether the keyboard corrects typed words.
+  final bool autocorrect;
+
+  /// Whether the keyboard offers word suggestions.
+  final bool enableSuggestions;
+
+  /// Whether the input method may learn from typed content.
+  final bool enableIMEPersonalizedLearning;
+
+  /// Controls automatic dash substitutions.
+  final SmartDashesType? smartDashesType;
+
+  /// Controls automatic quote substitutions.
+  final SmartQuotesType? smartQuotesType;
+
+  /// Autofill hints; null excludes this field from autofill.
+  final Iterable<String>? autofillHints;
 
   /// Whether the field takes keyboard focus when it first appears.
   final bool autofocus;
@@ -178,6 +202,13 @@ class _PhysicalTextFieldState extends State<PhysicalTextField> {
                     textCapitalization: widget.textCapitalization,
                     inputFormatters: widget.inputFormatters,
                     obscureText: widget.obscureText,
+                    autocorrect: widget.autocorrect,
+                    enableSuggestions: widget.enableSuggestions,
+                    enableIMEPersonalizedLearning:
+                        widget.enableIMEPersonalizedLearning,
+                    smartDashesType: widget.smartDashesType,
+                    smartQuotesType: widget.smartQuotesType,
+                    autofillHints: widget.autofillHints,
                     autofocus: widget.autofocus,
                     enabled: widget.enabled,
                     maxLines: widget.maxLines,
