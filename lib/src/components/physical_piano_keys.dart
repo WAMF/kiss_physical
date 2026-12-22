@@ -176,12 +176,12 @@ class PhysicalPianoKey extends StatelessWidget {
           final height = constraints.hasBoundedHeight
               ? constraints.maxHeight
               : PhysicalPianoDefaults.height;
-          final travel = math.min(depth, height / 3);
+          final travel = math.min(depth, height * _Hinge.deepestTravel);
           final faceHeight = height - travel;
           return SizedBox(
             height: height,
             child: PhysicalSurface(
-              color: Color.lerp(color, Colors.black, 0.30)!,
+              color: Color.lerp(color, Colors.black, _Hinge.sideShade)!,
               material: sideMaterial,
               child: Padding(
                 padding: EdgeInsets.only(bottom: travel),
@@ -197,28 +197,16 @@ class PhysicalPianoKey extends StatelessWidget {
                   surfaceBuilder: (context, press, face) => AnimatedBuilder(
                     animation: press,
                     child: face,
-                    builder: (context, child) {
-                      // An orthographic side-view projects downward depth onto Y.
-                      // Rotate about the rear hinge: that edge remains fixed and
-                      // the front sinks. No scaling of X or adjacent key widths.
-                      const projection = 0.8;
-                      final angle = faceHeight <= 0
-                          ? 0.0
-                          : math.asin(
-                                (travel / (faceHeight * projection))
-                                    .clamp(0.0, 0.5),
-                              ) *
-                              press.value.clamp(-0.15, 1.0);
-                      final transform = Matrix4.identity()
-                        ..setEntry(1, 2, projection)
-                        ..multiply(Matrix4.rotationX(angle));
-                      return Transform(
-                        alignment: Alignment.topCenter,
-                        transform: transform,
-                        transformHitTests: false,
-                        child: child,
-                      );
-                    },
+                    builder: (context, child) => Transform(
+                      alignment: Alignment.topCenter,
+                      transform: _hingeTransform(
+                        travel: travel,
+                        faceHeight: faceHeight,
+                        press: press.value,
+                      ),
+                      transformHitTests: false,
+                      child: child,
+                    ),
                   ),
                   child: child,
                 ),
@@ -227,4 +215,35 @@ class PhysicalPianoKey extends StatelessWidget {
           );
         },
       );
+}
+
+abstract final class _Hinge {
+  static const deepestTravel = 1 / 3;
+  static const sideShade = 0.3;
+  static const projection = 0.8;
+  static const steepestSine = 0.5;
+  static const lowestPress = -0.15;
+  static const fullPress = 1.0;
+}
+
+/// Tips a key face about its rear edge so its front sinks by [travel] when
+/// [press] is 1, seen side-on so the sink reads as a drop down the screen.
+///
+/// The rear edge stays put and nothing is scaled across, so neighbouring
+/// keys keep their widths.
+Matrix4 _hingeTransform({
+  required double travel,
+  required double faceHeight,
+  required double press,
+}) {
+  final angle = faceHeight <= 0
+      ? 0.0
+      : math.asin(
+            (travel / (faceHeight * _Hinge.projection))
+                .clamp(0.0, _Hinge.steepestSine),
+          ) *
+          press.clamp(_Hinge.lowestPress, _Hinge.fullPress);
+  return Matrix4.identity()
+    ..setEntry(1, 2, _Hinge.projection)
+    ..multiply(Matrix4.rotationX(angle));
 }
