@@ -10,7 +10,7 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 class _Sample {
   static const periods = ['Day', 'Week', 'Month', 'Year'];
   static const trackOpacity = 0.15;
-  static const hint = 'Search foods';
+  static const hint = 'Search';
   static const sizes = [24.0, 40.0, 64.0];
 }
 

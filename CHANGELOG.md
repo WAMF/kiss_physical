@@ -6,11 +6,6 @@
 
 First release.
 
-- **Instrument keys:** `PhysicalPianoKeys` and `PhysicalPianoKey` provide
-  flex-sized hinged keys on a shared ledge. `PhysicalPressable.surfaceBuilder`
-  shares press state with custom mechanical compositions. Reduced-motion
-  presses move immediately, and disabling a held pressable resets it.
-
 - **Light:** `WorldLight` follows the tilt of the device, `PointerLight`
   follows the pointer on desktop and web, and `PhysicalLight.fixed` places
   a light by hand. `SkyLight` gives the sun's and moon's lean and colour.
@@ -27,16 +22,17 @@ First release.
   the hand follows from what it is made of (`PhysicalFeel`): plastic
   bounces, stone settles. `PhysicalHaptics` turns the taps off.
   `PhysicalPressable` and `PhysicalIconButton` can repeat while held
-  (`HoldRepeater`), and a pressable can answer a hold. `SpringController`
-  and `PhysicalMotion` (throws, stops and resistance past an edge) are
-  there for gestures to come.
+  (`HoldRepeater`), and a pressable can answer a hold, or hand its press to
+  a body of your own through `PhysicalPressable.surfaceBuilder`.
+  `SpringController` and `PhysicalMotion` (throws, stops and resistance past
+  an edge) are there for gestures of your own.
 - **Components:** `PhysicalCard`, `PhysicalPanel`, `PhysicalPillButton`,
   `PhysicalIconButton`, `PhysicalSwitch`, `PhysicalSegmentedControl`,
-  `PhysicalTextField`, `PhysicalSpinner`, `PhysicalSlider` and
-  `PhysicalProgressBar`, with
-  keyboard focus, screen-reader labels and disabled states. Each keeps its
-  own colour whatever it is made of, and the slider and progress bar take
-  a material for each part.
+  `PhysicalTextField`, `PhysicalSpinner`, `PhysicalSlider`,
+  `PhysicalProgressBar` and `PhysicalPianoKeys`, a bank of hinged keys each
+  as wide as its flex. All have keyboard focus, screen-reader labels and
+  disabled states. Each keeps its own colour whatever it is made of, and
+  the slider and progress bar take a material for each part.
 - **Gestures:** `PhysicalSheet` is dragged or thrown down out of the way,
   `PhysicalSwipeRow` slides aside to show the actions behind it, and
   `PhysicalPager` is thrown from page to page. Each settles on a spring

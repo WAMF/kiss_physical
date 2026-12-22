@@ -7,7 +7,7 @@ import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 class _Sample {
-  static const meals = ['Porridge', 'Lentil soup', 'Roast vegetables'];
+  static const notes = ['Holiday photos', 'Reading list', 'Garden plans'];
   static const months = ['September', 'October', 'November', 'December'];
   static const stageHeight = 420.0;
   static const pageHeight = 220.0;
@@ -90,16 +90,16 @@ Widget buildSwipeRow(BuildContext context) {
     child: Column(
       spacing: layout.itemSpacing.small,
       children: [
-        for (final meal in _Sample.meals) _MealRow(meal: meal),
+        for (final note in _Sample.notes) _NoteRow(note: note),
       ],
     ),
   );
 }
 
-class _MealRow extends StatelessWidget {
-  const _MealRow({required this.meal});
+class _NoteRow extends StatelessWidget {
+  const _NoteRow({required this.note});
 
-  final String meal;
+  final String note;
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +118,7 @@ class _MealRow extends StatelessWidget {
         color: colors.secondary.background,
         child: Padding(
           padding: layout.edgeSpacing.inner.medium,
-          child: Row(children: [Text(meal)]),
+          child: Row(children: [Text(note)]),
         ),
       ),
     );

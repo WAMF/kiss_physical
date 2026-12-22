@@ -265,6 +265,10 @@ two shift in opposite directions.
 | `PhysicalIconButton` | A round bead carrying an icon, with a tooltip and a label for screen readers |
 | `PhysicalPianoKeys` | Adjoining hinged keys, each with its own flex and material |
 | `PhysicalSlider` | A progress bar with a bead to drag along it |
+| `PhysicalSwitch` | A bead that slides across a recessed track, on or off |
+| `PhysicalSegmentedControl` | A thumb that slides between choices along a track, tapped, dragged or thrown |
+| `PhysicalTextField` | A recessed text field with controls for autocorrect, suggestions, smart punctuation, autofill and keyboard learning. See the invite code example in [the input showcase](example/lib/stories/inputs.dart). |
+| `PhysicalSpinner` | A bead running round a dish while something is happening |
 | `PhysicalProgressBar` | A glossy bar filling a recessed track |
 | `PhysicalCard`, `PhysicalCard.pill`, `PhysicalCard.disc` | A body that clips its content: slab, pill or disc |
 | `PhysicalPanel`, `PhysicalPanel.bottom` | A panel, flat or raised, free-standing or docked to the bottom edge |
@@ -326,9 +330,34 @@ progress bar.
 
 ### Keyboard
 
-Pressable surfaces, buttons and the slider can be reached with Tab and show
-a ring while they have keyboard focus. Enter and Space press a button; the
-arrow keys move the slider a step.
+Pressable surfaces, buttons, switches, the slider and the segmented
+control can be reached with Tab and show a ring while they have keyboard
+focus. Enter and Space press a button or flip a switch; the arrow keys move
+the slider a step and the segmented control a choice.
+
+
+### Hinged instrument keys
+
+```dart
+PhysicalPianoKeys(
+  color: const Color(0xFFDEDEDA),
+  keys: [
+    PhysicalPianoKey(flex: 44, color: Colors.orange, onTap: record,
+      child: const Center(child: Text('REC / PLAY'))),
+    PhysicalPianoKey(flex: 34, color: Colors.white, onTap: stop,
+      child: const Center(child: Text('STOP'))),
+    PhysicalPianoKey(flex: 22, color: Colors.white, onTap: clear,
+      child: const Center(child: Text('CLEAR'))),
+  ],
+)
+```
+
+Each key pivots at its rear edge and sinks into its sidewall. Its surface,
+label and light-reactive shadow share the material's press spring. The bank
+accepts any positive flex per key, plus configurable height, depth, gap, ledge,
+materials and padding. Keys are pressed from the keyboard and by screen
+readers as any pressable is, and with reduced motion they move without a
+spring.
 
 ### Theme
 
@@ -347,6 +376,28 @@ MaterialApp(
   ),
 )
 ```
+
+## Gestures
+
+Each of these settles on a spring and gives a little where it cannot go.
+
+| Widget | What it is |
+|---|---|
+| `PhysicalSheet` | A sheet dragged or thrown down out of the way |
+| `PhysicalSwipeRow` | A row that slides aside to show the actions behind it |
+| `PhysicalPager` | Pages thrown from one to the next, built only while in view |
+
+```dart
+PhysicalSwipeRow(
+  endActions: [deleteAction],
+  child: PhysicalCard(color: slate, child: row),
+)
+```
+
+How a body springs and taps the hand follows from what it is made of
+(`PhysicalFeel`): plastic bounces, stone settles. `PhysicalHaptics` turns
+the taps off. `SpringController` and `PhysicalMotion` are there for
+gestures of your own.
 
 ## Storybook
 
@@ -387,30 +438,3 @@ platform that checks them.
   screen; plain ones rest until the light moves.
 - A body only makes what it shows: a plain card carries no rain or
   flame machinery, and no baked layers.
-
-
-### Hinged instrument keys
-
-```dart
-PhysicalPianoKeys(
-  color: const Color(0xFFDEDEDA),
-  keys: [
-    PhysicalPianoKey(flex: 44, color: Colors.orange, onTap: record,
-      child: const Center(child: Text('REC / PLAY'))),
-    PhysicalPianoKey(flex: 34, color: Colors.white, onTap: stop,
-      child: const Center(child: Text('STOP'))),
-    PhysicalPianoKey(flex: 22, color: Colors.white, onTap: clear,
-      child: const Center(child: Text('CLEAR'))),
-  ],
-)
-```
-
-Each key pivots at its rear edge and sinks into its sidewall. Its surface,
-label and light-reactive shadow share the material's press spring. The bank
-accepts any positive flex per key, plus configurable height, depth, gap, ledge,
-materials and padding. It owns no app state. Keyboard and accessibility
-activation use the shared pressable; Reduce Motion skips spring animation.
-
-Shared geometry and defaults are documented in [DESIGN.md](DESIGN.md). Add and
-preview reusable components in the showcase before copying behaviour into a
-product app.
