@@ -8,7 +8,7 @@ import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 class _Sample {
-  static const words = 'Glorious 123';
+  static const words = 'Physical 123';
   static const smallest = 16.0;
   static const largest = 96.0;
   static const startingSize = 56.0;
